@@ -69,7 +69,7 @@ window.SITE_DATA = {
       oldPrice: 3000,
       badge: "New",
       inStock: true,
-      image: "images/images (1).jpg",
+      image: "images/images1.jpg",
       url: "https://lucky-mart.github.io/luckymartgift/images/images1.jpg", 
       description: "Curated gift box with a cute plush companion and festive presentation."
       },
@@ -81,7 +81,7 @@ window.SITE_DATA = {
       oldPrice: 10000,
       badge: "New",
       inStock: true,
-      image: "images/images (2).jpg",
+      image: "images/images2.jpg",
       url: "https://lucky-mart.github.io/luckymartgift/images/images2.jpg", 
       description: "Curated gift box with a cute plush companion and festive presentation."
       }
