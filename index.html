@@ -55,7 +55,7 @@
           <span id="nav-brand-name" class="brand-font text-2xl sm:text-3xl font-bold bg-gradient-to-r from-pink-600 via-purple-600 to-amber-500 bg-clip-text text-transparent">
             Lucky Mart
           </span>
-          <p class="text-[11px] sm:text-xs text-slate-500 font-medium -mt-1">Toys • Teddy Bears • Gifts</p>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium -mt-1"> • Toys • Teddy Bears • Gifts • </p>
         </div>
       </a>
 
@@ -212,6 +212,24 @@
     let selectedCategory = "All";
     let cart = JSON.parse(localStorage.getItem("luckymart_cart") || "[]");
 
+    function getFullImageUrl(imgPath) {
+      if (!imgPath) return "";
+      if (/^https?:\/\//i.test(imgPath)) return imgPath;
+      if (window.location.protocol === "file:") return imgPath;
+      try {
+        return new URL(imgPath, window.location.href).href;
+      } catch (e) {
+        return imgPath;
+      }
+    }
+
+    function openWhatsAppUrl(url) {
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
     function initSite() {
       const data = window.SITE_DATA;
       if (!data) return;
@@ -232,7 +250,8 @@
       document.getElementById("contact-address").textContent = "📍 " + data.brand.address;
       document.getElementById("contact-email").textContent = "✉️ " + data.brand.email;
 
-      const baseWa = `https://wa.me/${data.brand.whatsappNumber}?text=${encodeURIComponent(data.brand.whatsappMessage + " " + data.brand.name)}`;
+      const phone = String(data.brand.whatsappNumber || "").replace(/\D/g, "");
+      const baseWa = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(data.brand.whatsappMessage + " " + data.brand.name)}`;
       ["header-wa-btn", "hero-wa-btn", "footer-wa-btn", "floating-wa"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = baseWa;
@@ -273,6 +292,7 @@
       const data = window.SITE_DATA;
       const query = (document.getElementById("search-input").value || "").toLowerCase();
       const grid = document.getElementById("products-grid");
+      const phone = String(data.brand.whatsappNumber || "").replace(/\D/g, "");
 
       const filtered = (data.products || []).filter(p => {
         const matchCat = selectedCategory === "All" || p.category === selectedCategory;
@@ -286,8 +306,11 @@
       }
 
       grid.innerHTML = filtered.map(p => {
-        const waText = encodeURIComponent(`${data.brand.whatsappMessage} ${p.name} (${data.brand.currency}${p.price.toLocaleString()})`);
-        const waLink = `https://wa.me/${data.brand.whatsappNumber}?text=${waText}`;
+        const imgUrl = getFullImageUrl(p.image);
+        const waText = encodeURIComponent(
+          `${data.brand.whatsappMessage} ${p.name} (${data.brand.currency}${Number(p.price).toLocaleString()})\nPhoto: ${imgUrl}`
+        );
+        const waLink = `https://api.whatsapp.com/send?phone=${phone}&text=${waText}`;
         return `
           <div class="bg-white rounded-3xl border border-pink-100 overflow-hidden soft-shadow card-hover flex flex-col">
             <div class="relative h-64 bg-pink-50 overflow-hidden">
@@ -310,7 +333,7 @@
                   <button onclick="addToCart('${p.id}')" class="py-2.5 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-700 font-bold text-xs sm:text-sm transition">
                     + Add to Cart
                   </button>
-                  <a href="${waLink}" target="_blank" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm text-center transition">
+                  <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm text-center transition">
                     WhatsApp Order
                   </a>
                 </div>
@@ -396,6 +419,7 @@
     function checkoutWhatsApp() {
       const data = window.SITE_DATA;
       if (!cart.length) return;
+      const phone = String(data.brand.whatsappNumber || "").replace(/\D/g, "");
       let lines = [`*New Order - ${data.brand.name}* 🧸🎁`, ""];
       let total = 0;
       cart.forEach((item, i) => {
@@ -403,12 +427,14 @@
         if (p) {
           const sub = p.price * item.qty;
           total += sub;
+          const imgUrl = getFullImageUrl(p.image);
           lines.push(`${i + 1}. ${p.name} x ${item.qty} = ${data.brand.currency}${sub.toLocaleString()}`);
+          if (imgUrl) lines.push(`   Photo: ${imgUrl}`);
         }
       });
       lines.push("", `*Total: ${data.brand.currency}${total.toLocaleString()}*`);
-      const url = `https://wa.me/${data.brand.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
+      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(lines.join("\n"))}`;
+      openWhatsAppUrl(url);
     }
 
     window.addEventListener("DOMContentLoaded", initSite);
