@@ -254,8 +254,8 @@ window.SITE_DATA = {
         <h2 class="text-3xl font-bold text-slate-900">Need a Custom Gift Surprise?</h2>
         <p class="text-slate-600 max-w-xl mx-auto">Message us on WhatsApp for custom teddy sizes, birthday notes, and urgent deliveries.</p>
         <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-700 font-medium">
-          <div id="contact-phone">📞 +94 77 123 4567</div>
-          <div id="contact-address">📍 No. 45, Main Street, Colombo, Sri Lanka</div>
+          <div id="contact-phone">📞 +94 77 733 8379</div>
+          <div id="contact-address">📍 No. 45, Main Street, Ratnapura, Sri Lanka</div>
           <div id="contact-email">✉️ hello@luckymart.lk</div>
         </div>
         <div>
