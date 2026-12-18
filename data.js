@@ -46,7 +46,6 @@ window.SITE_DATA = {
       badge: "Popular",
       inStock: true,
       image: "images/featured-teddy.jpg",
-      url: "https://lucky-mart.github.io/luckymartgift/#products",
       description: "Soft, huggable plush teddy bear ideal for birthdays and special surprises."
     },
     {
@@ -58,7 +57,6 @@ window.SITE_DATA = {
       badge: "New",
       inStock: true,
       image: "images/6000.jpg",
-      url: "https://lucky-mart.github.io/luckymartgift/#products",
       description: "Curated gift box with a cute plush companion and festive presentation."
     },
     {
@@ -70,7 +68,6 @@ window.SITE_DATA = {
       badge: "New",
       inStock: true,
       image: "images/images (1).jpg",
-      url: "https://lucky-mart.github.io/luckymartgift/#products",
       description: "Curated gift box with a cute plush companion and festive presentation."
       },
       {
@@ -82,7 +79,6 @@ window.SITE_DATA = {
       badge: "New",
       inStock: true,
       image: "images/images (2).jpg",
-      url: "https://lucky-mart.github.io/luckymartgift/#products",
       description: "Curated gift box with a cute plush companion and festive presentation."
       }
   ],
