@@ -209,18 +209,15 @@
   </div>
 
   <script>
+    const SITE_BASE_URL = "https://lucky-mart.github.io/luckymartgift/";
     let selectedCategory = "All";
     let cart = JSON.parse(localStorage.getItem("luckymart_cart") || "[]");
 
     function getFullImageUrl(imgPath) {
       if (!imgPath) return "";
       if (/^https?:\/\//i.test(imgPath)) return imgPath;
-      if (window.location.protocol === "file:") return imgPath;
-      try {
-        return new URL(imgPath, window.location.href).href;
-      } catch (e) {
-        return imgPath;
-      }
+      const cleanPath = String(imgPath).replace(/^\/+/, "");
+      return new URL(cleanPath, SITE_BASE_URL).href;
     }
 
     function openWhatsAppUrl(url) {
@@ -251,7 +248,7 @@
       document.getElementById("contact-email").textContent = "✉️ " + data.brand.email;
 
       const phone = String(data.brand.whatsappNumber || "").replace(/\D/g, "");
-      const baseWa = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(data.brand.whatsappMessage + " " + data.brand.name)}`;
+      const baseWa = `https://wa.me/${phone}?text=${encodeURIComponent(data.brand.whatsappMessage + " " + data.brand.name)}`;
       ["header-wa-btn", "hero-wa-btn", "footer-wa-btn", "floating-wa"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = baseWa;
@@ -310,7 +307,7 @@
         const waText = encodeURIComponent(
           `${data.brand.whatsappMessage} ${p.name} (${data.brand.currency}${Number(p.price).toLocaleString()})\nPhoto: ${imgUrl}`
         );
-        const waLink = `https://api.whatsapp.com/send?phone=${phone}&text=${waText}`;
+        const waLink = `https://wa.me/${phone}?text=${waText}`;
         return `
           <div class="bg-white rounded-3xl border border-pink-100 overflow-hidden soft-shadow card-hover flex flex-col">
             <div class="relative h-64 bg-pink-50 overflow-hidden">
@@ -433,7 +430,7 @@
         }
       });
       lines.push("", `*Total: ${data.brand.currency}${total.toLocaleString()}*`);
-      const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(lines.join("\n"))}`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
       openWhatsAppUrl(url);
     }
 
