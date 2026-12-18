@@ -56,6 +56,7 @@ window.SITE_DATA = {
       oldPrice: null,
       badge: "New",
       inStock: true,
+      image: "images/5500.jpg",
       description: "Curated gift box with a cute plush companion and festive presentation."
     },
     {
